@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset – Proyek Fermentasi Kakao</title>
+
+    <!-- GLOBAL STYLE -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="page-transition">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">KakaoSmart</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pendahuluan.html">Pendahuluan</a></li>
+            <li><a href="flowchart.html">Flowchart</a></li>
+            <li><a href="dataset.html" class="active">Dataset</a></li>
+            <li><a href="analisis.html">Analisis</a></li>
+            <li><a href="power_bi.html">Power BI</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="content">
+        
+
+        <h1 data-aos="fade-up">Dataset Fermentasi Kakao</h1>
+
+        <div class="card" data-aos="fade-right">
+            <h2>Deskripsi Dataset</h2>
+            <p>
+                Dataset ini berisi data hasil monitoring suhu fermentasi biji kakao secara real-time selama periode
+                <strong>5–7 hari proses fermentasi</strong>. Data dikumpulkan menggunakan sensor suhu berbasis IoT dan direkam per 10 menit.
+            </p>
+            <ul>
+                <li>Jumlah total data: <strong>1.008 entri</strong></li>
+                <li>Rentang waktu pengamatan: <strong>Hari 1 – Hari 7</strong></li>
+                <li>Variabel utama: <strong>Waktu</strong>, <strong>Suhu (°C)</strong>, <strong>Fase Fermentasi</strong></li>
+                <li>Format file: <strong>.CSV</strong></li>
+            </ul>
+        </div>
+
+        <div class="card" data-aos="fade-left">
+            <h2>Contoh Struktur Dataset</h2>
+            <table style="width:100%; margin-top:10px; border-collapse: collapse;">
+                <tr>
+                    <th style="padding:10px; border-bottom: 2px solid #583318;">Waktu</th>
+                    <th style="padding:10px; border-bottom: 2px solid #583318;">Suhu (°C)</th>
+                    <th style="padding:10px; border-bottom: 2px solid #583318;">Fase</th>
+                </tr>
+                <tr>
+                    <td style="padding:8px; text-align:center;">00:10</td>
+                    <td style="padding:8px; text-align:center;">30.5</td>
+                    <td style="padding:8px; text-align:center;">Anaerob</td>
+                </tr>
+                <tr>
+                    <td style="padding:8px; text-align:center;">48:20</td>
+                    <td style="padding:8px; text-align:center;">44.8</td>
+                    <td style="padding:8px; text-align:center;">Aerob</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card" data-aos="zoom-in">
+            <h2>Download Dataset</h2>
+            <p>Dataset asli tersedia untuk diunduh dan digunakan dalam proses analisis dan pemrosesan ETL.</p>
+
+            <a href="dataset.csv" download
+                style="display:inline-block; padding:12px 22px; margin-top:14px; background:#583318; color:#fff5a6;
+                       border-radius:12px; text-decoration:none; font-weight:600; transition:0.3s;">
+                Download Dataset
+            </a>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT AOS + PAGE TRANSITION -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: false });
+
+        // Fade-in saat halaman dibuka
+        setTimeout(() => {
+            document.body.classList.add("show");
+        }, 50);
+
+        // Fade-out ketika klik link navbar
+        const links = document.querySelectorAll("a");
+        links.forEach(link => {
+            link.addEventListener("click", function(e) {
+                const href = this.getAttribute("href");
+                if (!href.startsWith("#") && !href.includes(".pdf") && href !== "") {
+                    e.preventDefault();
+                    document.body.classList.remove("show");
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 400);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
